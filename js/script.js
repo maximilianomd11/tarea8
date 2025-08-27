@@ -19,3 +19,21 @@ function showData(dataArray) {
 }
 
 // Escribe el código necesario para realizar el fetch al archivo con los datos y mostrar los estudiantes con la función showData
+
+  fetch(DATA_URL)
+    .then(response => {
+        // La promesa se resuelve y verificamos si la respuesta es OK (status 200)
+        if (!response.ok) {
+            // Si la respuesta no es OK, lanzamos un error
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        // Si la respuesta esta bien la convertimos a JSON y devolvemos la nueva promesa
+        return response.json();
+    })
+    .then(data => {
+        showData(data.students); // Mostramos los datos de los estudiantes
+    })
+    .catch(error => {
+        // Cualquier tipo de error en la cadena
+        console.error('Hubo un problema con la operación fetch', error);
+    });
